@@ -99,22 +99,6 @@ export function Header({ onMenuClick, onSearchClick }: HeaderProps) {
       {/* Spacer */}
       <div className="flex-1" />
 
-      {/* Cross-site links */}
-      <nav className="hidden lg:flex items-center gap-4 mr-3 text-xs font-medium text-text-secondary">
-        <a href="https://www.kpruthvi.com" className="hover:text-text-primary transition-colors">
-          Hub
-        </a>
-        <a href="https://portfolio.kpruthvi.com" className="hover:text-text-primary transition-colors">
-          Portfolio
-        </a>
-        <a href="https://convert.kpruthvi.com" className="hover:text-text-primary transition-colors">
-          Convert
-        </a>
-        <a href="https://www.kpruthvi.com/contact.html" className="hover:text-text-primary transition-colors">
-          Contact
-        </a>
-      </nav>
-
       {/* Search button */}
       <button
         onClick={onSearchClick}
