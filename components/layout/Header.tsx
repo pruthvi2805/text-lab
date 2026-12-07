@@ -27,7 +27,7 @@ export function Header({ onMenuClick, onSearchClick }: HeaderProps) {
   }, [currentTool]);
 
   return (
-    <header className="flex items-center h-10 px-3 bg-bg-panel border-b border-border shrink-0">
+    <header className="flex items-center h-12 px-3 bg-bg-panel border-b border-border shrink-0">
       {/* Mobile menu button */}
       <button
         onClick={onMenuClick}
@@ -44,7 +44,7 @@ export function Header({ onMenuClick, onSearchClick }: HeaderProps) {
           className="flex items-center gap-2 hover:opacity-85 transition-opacity"
         >
           <span
-            className="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-semibold tracking-tight shrink-0"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-[13px] font-semibold tracking-tight shrink-0"
             style={{
               backgroundColor: "var(--accent)",
               color: "var(--bg-darkest)",
@@ -109,6 +109,9 @@ export function Header({ onMenuClick, onSearchClick }: HeaderProps) {
         </a>
         <a href="https://convert.kpruthvi.com" className="hover:text-text-primary transition-colors">
           Convert
+        </a>
+        <a href="https://www.kpruthvi.com/contact.html" className="hover:text-text-primary transition-colors">
+          Contact
         </a>
       </nav>
 

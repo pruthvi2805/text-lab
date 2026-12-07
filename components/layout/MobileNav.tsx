@@ -92,6 +92,14 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
           </button>
         </div>
 
+        {/* Cross-site links */}
+        <div className="px-4 py-2.5 border-b border-border flex flex-wrap gap-x-4 gap-y-1.5 text-xs font-medium text-text-secondary">
+          <a href="https://www.kpruthvi.com" className="hover:text-text-primary transition-colors">Hub</a>
+          <a href="https://portfolio.kpruthvi.com" className="hover:text-text-primary transition-colors">Portfolio</a>
+          <a href="https://convert.kpruthvi.com" className="hover:text-text-primary transition-colors">Convert</a>
+          <a href="https://www.kpruthvi.com/contact.html" className="hover:text-text-primary transition-colors">Contact</a>
+        </div>
+
         {/* Sticky Home link */}
         <Link
           href="/"

@@ -142,6 +142,9 @@ export default function HomePage() {
               </a>
             </p>
             <div className="flex items-center gap-4">
+              <a href="https://www.kpruthvi.com" className="hover:text-text-secondary transition-colors">
+                Hub
+              </a>
               <a href="https://portfolio.kpruthvi.com" className="hover:text-text-secondary transition-colors">
                 Portfolio
               </a>
