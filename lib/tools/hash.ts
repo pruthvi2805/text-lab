@@ -27,8 +27,7 @@ export async function generateHash(
     const encoder = new TextEncoder();
     const data = encoder.encode(input);
 
-    const cryptoAlgorithm = algorithm.replace("-", ""); // "SHA-256" -> "SHA256"
-    const hashBuffer = await crypto.subtle.digest(cryptoAlgorithm, data);
+    const hashBuffer = await crypto.subtle.digest(algorithm, data);
 
     // Convert buffer to hex string
     const hashArray = Array.from(new Uint8Array(hashBuffer));

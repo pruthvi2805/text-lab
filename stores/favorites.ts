@@ -2,6 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { useToastStore } from "./toast";
 
 interface FavoritesState {
   favorites: string[]; // Array of tool IDs
@@ -39,3 +40,15 @@ export const useFavoritesStore = create<FavoritesState>()(
     }
   )
 );
+
+export function toggleFavoriteWithToast(toolId: string, toolName: string): void {
+  const { favorites, toggleFavorite } = useFavoritesStore.getState();
+  const wasFavorite = favorites.includes(toolId);
+  toggleFavorite(toolId);
+  useToastStore
+    .getState()
+    .addToast(
+      wasFavorite ? `Removed ${toolName} from favorites` : `Added ${toolName} to favorites`,
+      "warning"
+    );
+}

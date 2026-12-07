@@ -45,7 +45,7 @@ You need to format JSON, decode a JWT, or hash a password. But:
 
 ### ✅ The Solution
 
-**Textsy is a suite of 33 developer tools that run 100% in your browser.**
+**Textsy is a suite of 25 developer tools that run 100% in your browser.**
 
 - ✨ Zero data transmission—everything stays local
 - ⚡ Instant processing with no network latency
@@ -100,7 +100,7 @@ No ads. No popups. No newsletter signups. Just tools.
 
 ---
 
-## 🛠️ All 33 Tools
+## 🛠️ All 25 Tools
 
 <details open>
 <summary><b>📊 Data Formatting (7 tools)</b></summary>
@@ -120,7 +120,7 @@ No ads. No popups. No newsletter signups. Just tools.
 </details>
 
 <details open>
-<summary><b>🔓 Encoding & Decoding (8 tools)</b></summary>
+<summary><b>🔓 Encoding & Decoding (7 tools)</b></summary>
 
 <br>
 
@@ -131,33 +131,28 @@ No ads. No popups. No newsletter signups. Just tools.
 | **[URL Parser](https://text.kpruthvi.com/tools/url)** | Parse URLs and encode/decode components | Query string debugging, routing |
 | **[HTML Entities](https://text.kpruthvi.com/tools/html-entities)** | Convert special characters to entities and back | XSS prevention, content sanitization |
 | **[String Escape](https://text.kpruthvi.com/tools/string-escape)** | Escape for JSON, SQL, Regex, and more | Preventing injection attacks |
-| **[Hex ↔ Text](https://text.kpruthvi.com/tools/hex-text)** | Convert between hexadecimal and plain text | Binary data inspection |
 | **[Number Base Converter](https://text.kpruthvi.com/tools/number-base)** | Decimal, hex, octal, and binary conversion | Low-level programming, bit operations |
 | **[ASCII/Unicode Lookup](https://text.kpruthvi.com/tools/ascii-unicode)** | Browse character tables and search by code point | Special characters, emoji research |
 
 </details>
 
 <details open>
-<summary><b>⚙️ Generators (9 tools)</b></summary>
+<summary><b>⚙️ Generators (5 tools)</b></summary>
 
 <br>
 
 | Tool | What It Does | Use When |
 |------|--------------|----------|
 | **[Hash Generator](https://text.kpruthvi.com/tools/hash)** | MD5, SHA-1, SHA-256, SHA-512 cryptographic hashes | Password verification, file integrity |
-| **[HMAC Generator](https://text.kpruthvi.com/tools/hmac)** | Generate message authentication codes | API signatures, webhook verification |
 | **[UUID Generator](https://text.kpruthvi.com/tools/uuid)** | Create v4 (random) or v7 (timestamp-based) UUIDs | Database IDs, unique identifiers |
 | **[Password Generator](https://text.kpruthvi.com/tools/password)** | Cryptographically secure passwords with custom rules | Account creation, credential rotation |
-| **[Lorem Ipsum](https://text.kpruthvi.com/tools/lorem)** | Placeholder text generation | Mockups, design prototypes |
-| **[Fake Data Generator](https://text.kpruthvi.com/tools/fake-data)** | Realistic test data for names, emails, addresses | Database seeding, testing |
-| **[QR Code Generator](https://text.kpruthvi.com/tools/qr-code)** | Create QR codes from text or URLs | Mobile handoffs, sharing links |
 | **[Cron Expression](https://text.kpruthvi.com/tools/cron)** | Visual cron syntax builder with human-readable output | Scheduled jobs, automation |
 | **[Timestamp Converter](https://text.kpruthvi.com/tools/timestamp)** | Unix timestamps to human-readable dates | Log analysis, API debugging |
 
 </details>
 
 <details open>
-<summary><b>📝 Text Tools (9 tools)</b></summary>
+<summary><b>📝 Text Tools (6 tools)</b></summary>
 
 <br>
 
@@ -167,11 +162,8 @@ No ads. No popups. No newsletter signups. Just tools.
 | **[Text Diff](https://text.kpruthvi.com/tools/diff)** | Compare texts line-by-line or word-by-word | Code reviews, change detection |
 | **[Case Converter](https://text.kpruthvi.com/tools/case-converter)** | camelCase, snake_case, PascalCase, and more | Code refactoring, naming conventions |
 | **[List Utilities](https://text.kpruthvi.com/tools/list)** | Sort, deduplicate, reverse, and transform lists | Data cleaning, array operations |
-| **[Text Statistics](https://text.kpruthvi.com/tools/text-stats)** | Word count, reading time, keyword frequency | Content writing, SEO analysis |
-| **[Slug Generator](https://text.kpruthvi.com/tools/slug)** | Convert text to URL-friendly slugs | Blog posts, routing |
 | **[Color Converter](https://text.kpruthvi.com/tools/color)** | HEX, RGB, HSL, HWB, and CMYK conversion | Design systems, CSS debugging |
 | **[JSONPath Evaluator](https://text.kpruthvi.com/tools/json-path)** | Test JSONPath queries against JSON data | Data extraction, API filtering |
-| **[chmod Calculator](https://text.kpruthvi.com/tools/chmod)** | Unix file permission calculator | Server management, deployment |
 
 </details>
 
@@ -365,7 +357,7 @@ Visit **http://localhost:3000** to see your local instance.
 ```
 text-lab/
 ├── 📁 app/
-│   ├── 📁 tools/              # 33 individual tool pages
+│   ├── 📁 tools/              # 25 individual tool pages
 │   │   ├── 📁 json/          # JSON Formatter tool
 │   │   ├── 📁 yaml/          # YAML converter tool
 │   │   └── ...               # (31 more tools)

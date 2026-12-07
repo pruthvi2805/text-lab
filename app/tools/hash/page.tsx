@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { ToolLayout } from "@/components/tools";
 import { Button } from "@/components/ui/Button";
 import {
@@ -48,12 +48,12 @@ export default function HashPage() {
     }
   }, [input, algorithm]);
 
-  // Auto-generate on input change (debounced effect would be better for large inputs)
-  useMemo(() => {
+  // Auto-generate on input or algorithm change
+  useEffect(() => {
     if (input.trim()) {
       handleGenerate();
     }
-  }, [input, algorithm]);
+  }, [input, algorithm, handleGenerate]);
 
   return (
     <ToolLayout

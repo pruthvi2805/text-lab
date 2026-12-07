@@ -57,10 +57,16 @@ function markdownToHTML(md: string): string {
   html = html.replace(/`([^`\n]+)`/g, "<code>$1</code>");
 
   // Images (before links to avoid conflicts)
-  html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" />');
+  html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, url) => {
+    const safeUrl = sanitizeUrl(url);
+    return safeUrl ? `<img src="${safeUrl}" alt="${escapeAttr(alt)}" />` : escapeAttr(alt);
+  });
 
   // Links
-  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, text, url) => {
+    const safeUrl = sanitizeUrl(url);
+    return safeUrl ? `<a href="${safeUrl}">${text}</a>` : text;
+  });
 
   // Auto-link URLs
   html = html.replace(
@@ -137,6 +143,23 @@ function markdownToHTML(md: string): string {
   html = html.replace(/\n{3,}/g, "\n\n");
 
   return html.trim();
+}
+
+function escapeAttr(value: string): string {
+  return value.replace(/"/g, "&quot;");
+}
+
+function sanitizeUrl(raw: string): string | null {
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  // Allow relative paths/anchors (no colon before first slash/hash/question) or safe protocols
+  if (/^(https?:\/\/|mailto:|\/(?!\/)|#)/i.test(trimmed)) {
+    return escapeAttr(trimmed);
+  }
+  if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)) {
+    return escapeAttr(trimmed);
+  }
+  return null;
 }
 
 /**
@@ -233,7 +256,7 @@ function buildTable(lines: string[]): string {
 function processMarkdownLists(html: string): string {
   const lines = html.split("\n");
   const result: string[] = [];
-  let listStack: { type: "ul" | "ol"; indent: number }[] = [];
+  const listStack: { type: "ul" | "ol"; indent: number }[] = [];
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];

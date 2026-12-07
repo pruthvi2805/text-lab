@@ -3,10 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useCallback, useMemo, useRef } from "react";
-import { tools, categories, ToolCategory } from "@/lib/tools/registry";
+import { tools, categories, groupToolsByCategory } from "@/lib/tools/registry";
 import { HomeIcon, XIcon, StarIcon } from "@/components/ui/icons";
-import { useFavoritesStore } from "@/stores/favorites";
-import { useToastStore } from "@/stores/toast";
+import { useFavoritesStore, toggleFavoriteWithToast } from "@/stores/favorites";
 
 interface MobileNavProps {
   isOpen: boolean;
@@ -15,37 +14,18 @@ interface MobileNavProps {
 
 export function MobileNav({ isOpen, onClose }: MobileNavProps) {
   const pathname = usePathname();
-  const { favorites, toggleFavorite } = useFavoritesStore();
-  const { addToast } = useToastStore();
+  const { favorites } = useFavoritesStore();
   const navRef = useRef<HTMLElement>(null);
 
   const handleToggleFavorite = useCallback((toolId: string, toolName: string) => {
-    const wasFavorite = favorites.includes(toolId);
-    toggleFavorite(toolId);
-    addToast(
-      wasFavorite ? `Removed ${toolName} from favorites` : `Added ${toolName} to favorites`,
-      "warning"
-    );
-  }, [favorites, toggleFavorite, addToast]);
+    toggleFavoriteWithToast(toolId, toolName);
+  }, []);
 
   const { favoriteTools, toolsByCategory } = useMemo(() => {
-    const favs = tools.filter((tool) => favorites.includes(tool.id));
-
-    // Group non-favorite tools by category
-    const byCategory: Record<ToolCategory, typeof tools> = {
-      formatting: [],
-      encoding: [],
-      generators: [],
-      text: [],
+    return {
+      favoriteTools: tools.filter((tool) => favorites.includes(tool.id)),
+      toolsByCategory: groupToolsByCategory(favorites),
     };
-
-    tools.forEach((tool) => {
-      if (!favorites.includes(tool.id)) {
-        byCategory[tool.category].push(tool);
-      }
-    });
-
-    return { favoriteTools: favs, toolsByCategory: byCategory };
   }, [favorites]);
 
   // Handle escape key to close
@@ -134,7 +114,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
               <div className="my-2 mx-4 border-t border-border" />
               <div className="flex items-center gap-2 px-4 py-1.5">
                 <StarIcon size={12} filled className="text-warning" />
-                <span className="text-xs text-text-muted uppercase tracking-wide">Favorites</span>
+                <span className="text-xs font-medium text-text-muted">Favorites</span>
               </div>
               {favoriteTools.map((tool) => {
                 const Icon = tool.icon;
@@ -175,7 +155,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
             return (
               <div key={category.id}>
                 <div className="my-2 mx-4 border-t border-border" />
-                <div className="px-4 py-1.5 text-xs text-text-muted uppercase tracking-wide">
+                <div className="px-4 py-1.5 text-xs font-medium text-text-muted">
                   {category.name}
                 </div>
                 {categoryTools.map((tool) => {

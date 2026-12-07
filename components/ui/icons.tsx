@@ -6,13 +6,6 @@ type IconProps = SVGProps<SVGSVGElement> & {
   size?: number;
 };
 
-const defaultProps: IconProps = {
-  size: 20,
-  strokeWidth: 1.5,
-  stroke: "currentColor",
-  fill: "none",
-};
-
 export function JsonIcon({ size = 20, ...props }: IconProps) {
   return (
     <svg
@@ -474,27 +467,6 @@ export function ColorIcon({ size = 20, ...props }: IconProps) {
   );
 }
 
-export function LoremIcon({ size = 20, ...props }: IconProps) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      {...props}
-    >
-      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-      <path d="M14 2v6h6" />
-      <path d="M8 13h8" />
-      <path d="M8 17h5" />
-    </svg>
-  );
-}
-
 export function StarIcon({ size = 20, filled = false, ...props }: IconProps & { filled?: boolean }) {
   return (
     <svg
@@ -645,27 +617,6 @@ export function TableIcon({ size = 20, ...props }: IconProps) {
   );
 }
 
-export function HexIcon({ size = 20, ...props }: IconProps) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      {...props}
-    >
-      <path d="M12 3L4 7v10l8 4 8-4V7l-8-4z" />
-      <path d="M12 12L4 7" />
-      <path d="M12 12l8-5" />
-      <path d="M12 12v9" />
-    </svg>
-  );
-}
-
 export function DatabaseIcon({ size = 20, ...props }: IconProps) {
   return (
     <svg
@@ -772,116 +723,6 @@ export function CalendarIcon({ size = 20, ...props }: IconProps) {
   );
 }
 
-export function UserIcon({ size = 20, ...props }: IconProps) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      {...props}
-    >
-      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-      <circle cx="12" cy="7" r="4" />
-    </svg>
-  );
-}
-
-export function QrIcon({ size = 20, ...props }: IconProps) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      {...props}
-    >
-      <rect x="3" y="3" width="7" height="7" rx="1" />
-      <rect x="14" y="3" width="7" height="7" rx="1" />
-      <rect x="3" y="14" width="7" height="7" rx="1" />
-      <rect x="14" y="14" width="3" height="3" />
-      <rect x="18" y="14" width="3" height="3" />
-      <rect x="14" y="18" width="3" height="3" />
-      <rect x="18" y="18" width="3" height="3" />
-    </svg>
-  );
-}
-
-export function FingerprintIcon({ size = 20, ...props }: IconProps) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      {...props}
-    >
-      <path d="M2 12C2 6.5 6.5 2 12 2a10 10 0 0 1 8 4" />
-      <path d="M5 19.5C5.5 18 6 15 6 12c0-.7.12-1.37.34-2" />
-      <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" />
-      <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" />
-      <path d="M8.65 22c.21-.66.45-1.32.57-2" />
-      <path d="M14 13.12c0 2.38 0 6.38-1 8.88" />
-      <path d="M2 16h.01" />
-      <path d="M21.8 16c.2-2 .131-5.354 0-6" />
-      <path d="M9 6.8a6 6 0 0 1 9 5.2c0 .47 0 1.17-.02 2" />
-    </svg>
-  );
-}
-
-export function ChartIcon({ size = 20, ...props }: IconProps) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      {...props}
-    >
-      <line x1="18" y1="20" x2="18" y2="10" />
-      <line x1="12" y1="20" x2="12" y2="4" />
-      <line x1="6" y1="20" x2="6" y2="14" />
-      <line x1="3" y1="20" x2="21" y2="20" />
-    </svg>
-  );
-}
-
-export function SlugIcon({ size = 20, ...props }: IconProps) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      {...props}
-    >
-      <path d="M4 12h16" />
-      <path d="M8 8l-4 4 4 4" />
-      <path d="M16 8l4 4-4 4" />
-    </svg>
-  );
-}
-
 export function PathIcon({ size = 20, ...props }: IconProps) {
   return (
     <svg
@@ -904,28 +745,6 @@ export function PathIcon({ size = 20, ...props }: IconProps) {
       <path d="M18 12h4" />
       <path d="M4.93 19.07l2.83-2.83" />
       <path d="M16.24 7.76l2.83-2.83" />
-    </svg>
-  );
-}
-
-export function PermissionIcon({ size = 20, ...props }: IconProps) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      {...props}
-    >
-      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-      <path d="M14 2v6h6" />
-      <path d="M9 13h2" />
-      <path d="M9 17h6" />
-      <path d="M13 13h2" />
     </svg>
   );
 }

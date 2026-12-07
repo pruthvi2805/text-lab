@@ -41,13 +41,6 @@ export default function UrlPage() {
     setInput(value);
   }, []);
 
-  const outputPlaceholder =
-    mode === "parse"
-      ? "URL components and query parameters will appear here..."
-      : mode === "encode"
-      ? "URL-encoded string will appear here..."
-      : "Decoded text will appear here...";
-
   return (
     <ToolLayout
       input={input}

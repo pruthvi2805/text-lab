@@ -2,7 +2,6 @@
 
 import { useState, useCallback, useMemo } from "react";
 import { ToolLayout } from "@/components/tools";
-import { Button } from "@/components/ui/Button";
 
 interface CronParts {
   minute: string;
@@ -121,17 +120,19 @@ function getNextRuns(cron: string, count: number = 5): Date[] {
 
   const runs: Date[] = [];
   const now = new Date();
-  let current = new Date(now);
+  const current = new Date(now);
   current.setSeconds(0);
   current.setMilliseconds(0);
 
-  const matches = (value: string, num: number, max: number): boolean => {
+  const matches = (value: string, num: number): boolean => {
     if (value === "*") return true;
     if (value.includes("/")) {
       const [base, step] = value.split("/");
-      const s = parseInt(step);
+      const s = parseInt(step, 10);
+      if (isNaN(s) || s <= 0) return false;
       if (base === "*") return num % s === 0;
-      return num >= parseInt(base) && (num - parseInt(base)) % s === 0;
+      const b = parseInt(base, 10);
+      return !isNaN(b) && num >= b && (num - b) % s === 0;
     }
     if (value.includes("-")) {
       const [start, end] = value.split("-");
@@ -147,7 +148,10 @@ function getNextRuns(cron: string, count: number = 5): Date[] {
   const maxDate = new Date(now);
   maxDate.setFullYear(maxDate.getFullYear() + 1);
 
-  while (runs.length < count && current < maxDate) {
+  let iterations = 0;
+  const maxIterations = 60 * 24 * 366;
+  while (runs.length < count && current < maxDate && iterations < maxIterations) {
+    iterations++;
     current.setMinutes(current.getMinutes() + 1);
 
     const minute = current.getMinutes();
@@ -157,11 +161,11 @@ function getNextRuns(cron: string, count: number = 5): Date[] {
     const dow = current.getDay();
 
     if (
-      matches(parts.minute, minute, 59) &&
-      matches(parts.hour, hour, 23) &&
-      matches(parts.dayOfMonth, day, 31) &&
-      matches(parts.month, month, 12) &&
-      matches(parts.dayOfWeek, dow, 6)
+      matches(parts.minute, minute) &&
+      matches(parts.hour, hour) &&
+      matches(parts.dayOfMonth, day) &&
+      matches(parts.month, month) &&
+      matches(parts.dayOfWeek, dow)
     ) {
       runs.push(new Date(current));
     }

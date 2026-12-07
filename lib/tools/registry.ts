@@ -14,23 +14,15 @@ import {
   MarkdownIcon,
   HtmlIcon,
   ColorIcon,
-  LoremIcon,
   CalculatorIcon,
   EscapeIcon,
   TableIcon,
-  HexIcon,
   DatabaseIcon,
   CodeIcon,
   XmlIcon,
   LockIcon,
   CalendarIcon,
-  UserIcon,
-  QrIcon,
-  FingerprintIcon,
-  ChartIcon,
-  SlugIcon,
   PathIcon,
-  PermissionIcon,
   CsvIcon,
 } from "@/components/ui/icons";
 import { ComponentType, SVGProps } from "react";
@@ -103,7 +95,7 @@ export const tools: ToolDefinition[] = [
     icon: MarkdownIcon,
     keywords: ["markdown", "preview", "html", "render", "md"],
     category: "formatting",
-    relatedTools: ["html-entities", "text-stats"],
+    relatedTools: ["html-entities"],
   },
   {
     id: "sql",
@@ -169,7 +161,7 @@ export const tools: ToolDefinition[] = [
     icon: BinaryIcon,
     keywords: ["base64", "encode", "decode", "binary", "text"],
     category: "encoding",
-    relatedTools: ["hex-text", "url", "jwt"],
+    relatedTools: ["url", "jwt"],
   },
   {
     id: "url",
@@ -195,7 +187,7 @@ export const tools: ToolDefinition[] = [
     icon: KeyIcon,
     keywords: ["jwt", "token", "decode", "json web token", "auth", "bearer"],
     category: "encoding",
-    relatedTools: ["base64", "hash", "hmac"],
+    relatedTools: ["base64", "hash"],
   },
   {
     id: "html-entities",
@@ -221,7 +213,7 @@ export const tools: ToolDefinition[] = [
     icon: CalculatorIcon,
     keywords: ["number", "base", "decimal", "hex", "hexadecimal", "octal", "binary", "convert"],
     category: "encoding",
-    relatedTools: ["hex-text", "ascii-unicode"],
+    relatedTools: ["ascii-unicode"],
   },
   {
     id: "string-escape",
@@ -247,20 +239,7 @@ export const tools: ToolDefinition[] = [
     icon: TableIcon,
     keywords: ["ascii", "unicode", "character", "code", "point", "lookup", "table", "utf8"],
     category: "encoding",
-    relatedTools: ["html-entities", "hex-text", "number-base"],
-  },
-  {
-    id: "hex-text",
-    name: "Hex ↔ Text",
-    shortName: "Hex",
-    description: "Convert between text and hexadecimal bytes",
-    longDescription:
-      "Convert plain text to hexadecimal representation or hex bytes back to text. Useful for debugging and binary data inspection.",
-    path: "/tools/hex-text",
-    icon: HexIcon,
-    keywords: ["hex", "hexadecimal", "text", "bytes", "binary", "convert", "encode", "decode"],
-    category: "encoding",
-    relatedTools: ["base64", "number-base"],
+    relatedTools: ["html-entities", "number-base"],
   },
   // Generators
   {
@@ -274,7 +253,7 @@ export const tools: ToolDefinition[] = [
     icon: HashIcon,
     keywords: ["hash", "md5", "sha1", "sha256", "sha512", "checksum", "digest"],
     category: "generators",
-    relatedTools: ["hmac", "password", "jwt"],
+    relatedTools: ["password", "jwt"],
   },
   {
     id: "uuid",
@@ -303,19 +282,6 @@ export const tools: ToolDefinition[] = [
     relatedTools: ["cron", "uuid"],
   },
   {
-    id: "lorem",
-    name: "Lorem Ipsum",
-    shortName: "Lorem",
-    description: "Generate placeholder text by length",
-    longDescription:
-      "Generate Lorem Ipsum placeholder text. Customize the amount of words, sentences, or paragraphs.",
-    path: "/tools/lorem",
-    icon: LoremIcon,
-    keywords: ["lorem", "ipsum", "placeholder", "dummy", "text", "filler"],
-    category: "generators",
-    relatedTools: ["fake-data", "text-stats"],
-  },
-  {
     id: "password",
     name: "Password Generator",
     shortName: "Password",
@@ -341,45 +307,6 @@ export const tools: ToolDefinition[] = [
     category: "generators",
     relatedTools: ["timestamp"],
   },
-  {
-    id: "fake-data",
-    name: "Fake Data Generator",
-    shortName: "Faker",
-    description: "Generate fake names, emails, addresses for testing",
-    longDescription:
-      "Generate realistic fake data for testing. Create names, emails, addresses, phone numbers, and more.",
-    path: "/tools/fake-data",
-    icon: UserIcon,
-    keywords: ["fake", "data", "mock", "test", "name", "email", "address", "phone", "faker"],
-    category: "generators",
-    relatedTools: ["lorem", "uuid", "password"],
-  },
-  {
-    id: "qr-code",
-    name: "QR Code Generator",
-    shortName: "QR",
-    description: "Generate QR codes from text or URLs",
-    longDescription:
-      "Generate QR codes from text, URLs, WiFi credentials, or contact info. Download as PNG or SVG.",
-    path: "/tools/qr-code",
-    icon: QrIcon,
-    keywords: ["qr", "code", "barcode", "generate", "scan", "url", "wifi"],
-    category: "generators",
-    relatedTools: ["url", "base64"],
-  },
-  {
-    id: "hmac",
-    name: "HMAC Generator",
-    shortName: "HMAC",
-    description: "Generate HMAC signatures with various algorithms",
-    longDescription:
-      "Generate HMAC (Hash-based Message Authentication Code) signatures using SHA-256, SHA-512, and other algorithms.",
-    path: "/tools/hmac",
-    icon: FingerprintIcon,
-    keywords: ["hmac", "hash", "signature", "mac", "authentication", "sha256", "sha512"],
-    category: "generators",
-    relatedTools: ["hash", "jwt"],
-  },
   // Text Tools
   {
     id: "case-converter",
@@ -392,7 +319,7 @@ export const tools: ToolDefinition[] = [
     icon: CaseIcon,
     keywords: ["case", "camel", "snake", "kebab", "pascal", "upper", "lower", "title"],
     category: "text",
-    relatedTools: ["slug", "string-escape", "list"],
+    relatedTools: ["string-escape", "list"],
   },
   {
     id: "regex",
@@ -444,33 +371,7 @@ export const tools: ToolDefinition[] = [
     icon: ListIcon,
     keywords: ["list", "sort", "unique", "dedupe", "reverse", "shuffle", "lines"],
     category: "text",
-    relatedTools: ["regex", "case-converter", "text-stats", "diff"],
-  },
-  {
-    id: "text-stats",
-    name: "Text Statistics",
-    shortName: "Stats",
-    description: "Word count, reading time, and text analysis",
-    longDescription:
-      "Analyze text with detailed statistics: word count, character count, sentence count, paragraph count, reading time, and keyword density.",
-    path: "/tools/text-stats",
-    icon: ChartIcon,
-    keywords: ["word", "count", "character", "statistics", "reading", "time", "analysis"],
-    category: "text",
-    relatedTools: ["list", "markdown", "lorem"],
-  },
-  {
-    id: "slug",
-    name: "Slug Generator",
-    shortName: "Slug",
-    description: "Convert text to URL-friendly slugs",
-    longDescription:
-      "Convert any text to URL-friendly slugs. Choose from multiple styles: lowercase, kebab-case, snake_case, and more.",
-    path: "/tools/slug",
-    icon: SlugIcon,
-    keywords: ["slug", "url", "seo", "friendly", "permalink", "kebab", "snake"],
-    category: "text",
-    relatedTools: ["case-converter", "url", "string-escape"],
+    relatedTools: ["regex", "case-converter", "diff"],
   },
   {
     id: "json-path",
@@ -484,19 +385,6 @@ export const tools: ToolDefinition[] = [
     keywords: ["json", "path", "jsonpath", "query", "filter", "extract", "jmespath"],
     category: "text",
     relatedTools: ["json", "regex"],
-  },
-  {
-    id: "chmod",
-    name: "chmod Calculator",
-    shortName: "chmod",
-    description: "Calculate Unix file permissions",
-    longDescription:
-      "Calculate Unix file permissions. Convert between symbolic (rwxr-xr-x) and numeric (755) notation.",
-    path: "/tools/chmod",
-    icon: PermissionIcon,
-    keywords: ["chmod", "permission", "unix", "linux", "file", "rwx", "octal"],
-    category: "text",
-    relatedTools: ["number-base"],
   },
 ];
 
@@ -516,4 +404,22 @@ export function getToolsByCategory(category: ToolCategory): ToolDefinition[] {
 
 export function getCategoryById(id: ToolCategory): CategoryDefinition | undefined {
   return categories.find((cat) => cat.id === id);
+}
+
+export function groupToolsByCategory(
+  excludeIds: string[] = []
+): Record<ToolCategory, ToolDefinition[]> {
+  const excluded = new Set(excludeIds);
+  const byCategory: Record<ToolCategory, ToolDefinition[]> = {
+    formatting: [],
+    encoding: [],
+    generators: [],
+    text: [],
+  };
+  for (const tool of tools) {
+    if (!excluded.has(tool.id)) {
+      byCategory[tool.category].push(tool);
+    }
+  }
+  return byCategory;
 }

@@ -13,44 +13,16 @@ const BASES: { value: Base; label: string; prefix: string; radix: number }[] = [
   { value: "binary", label: "Binary", prefix: "0b", radix: 2 },
 ];
 
-function parseInput(input: string, base: Base): bigint | null {
-  const cleaned = input.trim().toLowerCase();
-  if (!cleaned) return null;
-
-  // Remove common prefixes
-  let value = cleaned;
-  if (value.startsWith("0x")) value = value.slice(2);
-  else if (value.startsWith("0b")) value = value.slice(2);
-  else if (value.startsWith("0o")) value = value.slice(2);
-
-  // Remove spaces and underscores (common separators)
-  value = value.replace(/[\s_]/g, "");
-
-  if (!value) return null;
-
-  const baseInfo = BASES.find((b) => b.value === base);
-  if (!baseInfo) return null;
-
-  try {
-    // Validate characters for the base
-    const validChars = "0123456789abcdef".slice(0, baseInfo.radix);
-    if (!value.split("").every((c) => validChars.includes(c))) {
-      return null;
-    }
-    return BigInt(`0x${value}`.replace("0x", base === "hex" ? "0x" : "")) ||
-           (base === "decimal" ? BigInt(value) : BigInt(parseInt(value, baseInfo.radix)));
-  } catch {
-    return null;
-  }
-}
-
-function convertNumber(value: bigint): Record<Base, string> {
-  const decimal = value.toString(10);
-  const hex = value.toString(16).toUpperCase();
-  const octal = value.toString(8);
-  const binary = value.toString(2);
-
-  return { decimal, hex, octal, binary };
+function convertNumber(value: bigint): { isNegative: boolean; decimal: string; hex: string; octal: string; binary: string } {
+  const isNegative = value < BigInt(0);
+  const abs = isNegative ? -value : value;
+  return {
+    isNegative,
+    decimal: value.toString(10),
+    hex: abs.toString(16).toUpperCase(),
+    octal: abs.toString(8),
+    binary: abs.toString(2),
+  };
 }
 
 function formatBinary(binary: string): string {
@@ -123,14 +95,15 @@ export default function NumberBasePage() {
     if (!input.trim()) return "";
     if (!result) return "Invalid number for selected base";
 
+    const sign = result.isNegative ? "-" : "";
     const lines: string[] = [
       `Decimal:  ${result.decimal}`,
-      `Hex:      0x${result.hex} (${formatHex(result.hex)})`,
-      `Octal:    0o${result.octal}`,
-      `Binary:   0b${result.binary}`,
+      `Hex:      ${sign}0x${result.hex} (${sign}${formatHex(result.hex)})`,
+      `Octal:    ${sign}0o${result.octal}`,
+      `Binary:   ${sign}0b${result.binary}`,
       ``,
       `Formatted Binary:`,
-      formatBinary(result.binary),
+      `${sign}${formatBinary(result.binary)}`,
     ];
 
     // Add bit information

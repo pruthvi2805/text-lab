@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useCallback, useMemo } from "react";
-import { Shell } from "@/components/layout";
+import { ToolLayout } from "@/components/tools";
 import { CodeEditor } from "@/components/editor";
 import { Button } from "@/components/ui/Button";
+import { useCopy } from "@/components/ui/useCopy";
 import { CopyIcon, CheckIcon, TrashIcon } from "@/components/ui/icons";
 import {
   parseMarkdown,
@@ -16,22 +17,15 @@ type ViewMode = "preview" | "html" | "split";
 export default function MarkdownPage() {
   const [input, setInput] = useState("");
   const [viewMode, setViewMode] = useState<ViewMode>("split");
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopy();
 
   const result = useMemo(() => {
     return parseMarkdown(input);
   }, [input]);
 
-  const handleCopy = useCallback(async () => {
-    if (!result.html) return;
-    try {
-      await navigator.clipboard.writeText(result.html);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error("Failed to copy:", err);
-    }
-  }, [result.html]);
+  const handleCopy = useCallback(() => {
+    copy(result.html);
+  }, [copy, result.html]);
 
   const handleClear = useCallback(() => {
     setInput("");
@@ -85,11 +79,11 @@ Made with ❤️ using Textsy`);
   }, []);
 
   return (
-    <Shell inputLength={input.length} outputLength={result.html.length}>
-      <style dangerouslySetInnerHTML={{ __html: getPreviewStyles() }} />
-      <div className="flex flex-col h-full">
-        {/* Options bar */}
-        <div className="flex items-center justify-between gap-2 px-3 py-2 bg-bg-panel border-b border-border overflow-x-auto">
+    <ToolLayout
+      inputLength={input.length}
+      outputLength={result.html.length}
+      options={
+        <div className="flex items-center justify-between gap-2 w-full">
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-1 bg-bg-surface rounded p-0.5">
               <Button
@@ -131,14 +125,16 @@ Made with ❤️ using Textsy`);
             </span>
           )}
         </div>
-
-        {/* Main content area */}
-        <div className="flex-1 flex flex-col md:flex-row overflow-hidden">
+      }
+    >
+      <style dangerouslySetInnerHTML={{ __html: getPreviewStyles() }} />
+      {/* Main content area */}
+      <div className="flex-1 flex flex-col md:flex-row min-h-0 overflow-hidden">
           {/* Input panel */}
           {viewMode === "split" && (
             <div className={`flex flex-col min-h-0 ${viewMode === "split" ? "flex-1 md:border-r border-border" : "flex-1"}`}>
               <div className="flex items-center justify-between px-3 py-1.5 bg-bg-surface border-b border-border">
-                <span className="text-xs text-text-muted uppercase tracking-wide">Markdown</span>
+                <span className="text-xs font-medium text-text-muted">Markdown</span>
               </div>
               <div className="flex-1 min-h-0">
                 <CodeEditor
@@ -153,7 +149,7 @@ Made with ❤️ using Textsy`);
           {/* Preview/HTML panel */}
           <div className={`flex flex-col min-h-0 flex-1 border-t md:border-t-0 border-border`}>
             <div className="flex items-center justify-between px-3 py-1.5 bg-bg-surface border-b border-border">
-              <span className="text-xs text-text-muted uppercase tracking-wide">
+              <span className="text-xs font-medium text-text-muted">
                 {viewMode === "html" ? "HTML Output" : "Preview"}
               </span>
               <Button
@@ -186,7 +182,7 @@ Made with ❤️ using Textsy`);
           {viewMode === "split" && (
             <div className="hidden lg:flex flex-1 flex-col min-h-0 border-l border-border">
               <div className="flex items-center justify-between px-3 py-1.5 bg-bg-surface border-b border-border">
-                <span className="text-xs text-text-muted uppercase tracking-wide">HTML</span>
+                <span className="text-xs font-medium text-text-muted">HTML</span>
               </div>
               <div className="flex-1 min-h-0">
                 <CodeEditor
@@ -197,8 +193,7 @@ Made with ❤️ using Textsy`);
               </div>
             </div>
           )}
-        </div>
       </div>
-    </Shell>
+    </ToolLayout>
   );
 }

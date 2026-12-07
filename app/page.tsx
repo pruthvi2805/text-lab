@@ -2,34 +2,27 @@
 
 import Link from "next/link";
 import { Shell } from "@/components/layout";
-import { tools, categories, ToolCategory } from "@/lib/tools/registry";
+import { tools, categories, groupToolsByCategory } from "@/lib/tools/registry";
 import { StarIcon, SearchIcon } from "@/components/ui/icons";
-import { useFavoritesStore } from "@/stores/favorites";
+import { useFavoritesStore, toggleFavoriteWithToast } from "@/stores/favorites";
 import { useRecentStore } from "@/stores/recent";
-import { useToastStore } from "@/stores/toast";
 import { useCommandPaletteStore } from "@/stores/command-palette";
 import { useMemo, useCallback } from "react";
 
 const MAX_QUICK_ACCESS = 6;
 
 export default function HomePage() {
-  const { favorites, toggleFavorite } = useFavoritesStore();
+  const { favorites } = useFavoritesStore();
   const { recentToolIds } = useRecentStore();
-  const { addToast } = useToastStore();
   const { open: openCommandPalette } = useCommandPaletteStore();
 
   const handleToggleFavorite = useCallback(
     (toolId: string, toolName: string, e: React.MouseEvent) => {
       e.preventDefault();
       e.stopPropagation();
-      const wasFavorite = favorites.includes(toolId);
-      toggleFavorite(toolId);
-      addToast(
-        wasFavorite ? `Removed ${toolName} from favorites` : `Added ${toolName} to favorites`,
-        "warning"
-      );
+      toggleFavoriteWithToast(toolId, toolName);
     },
-    [favorites, toggleFavorite, addToast]
+    []
   );
 
   // Combined quick access: favorites first, then recent (excluding duplicates)
@@ -44,20 +37,7 @@ export default function HomePage() {
   }, [favorites, recentToolIds]);
 
   // Tools by category (all tools, for the main grid)
-  const toolsByCategory = useMemo(() => {
-    const byCategory: Record<ToolCategory, typeof tools> = {
-      formatting: [],
-      encoding: [],
-      generators: [],
-      text: [],
-    };
-
-    tools.forEach((tool) => {
-      byCategory[tool.category].push(tool);
-    });
-
-    return byCategory;
-  }, []);
+  const toolsByCategory = useMemo(() => groupToolsByCategory(), []);
 
   return (
     <Shell>
@@ -91,7 +71,7 @@ export default function HomePage() {
             <div className="mb-6 md:mb-8">
               <div className="flex items-center gap-2 mb-3">
                 <StarIcon size={14} filled className="text-warning" />
-                <h2 className="text-xs font-medium text-text-muted uppercase tracking-wide">
+                <h2 className="text-xs font-medium text-text-muted">
                   Quick Access
                 </h2>
               </div>
@@ -131,7 +111,7 @@ export default function HomePage() {
               return (
                 <div key={category.id}>
                   <div className="flex items-center gap-2 mb-3">
-                    <h3 className="text-xs font-medium text-text-muted uppercase tracking-wide">
+                    <h3 className="text-xs font-medium text-text-muted">
                       {category.name}
                     </h3>
                     <span className="text-xs text-text-muted hidden sm:inline">

@@ -199,13 +199,11 @@ export function formatDiffResult(result: DiffResult, mode: DiffMode): string {
   lines.push(`=== CHANGES ===`);
 
   if (mode === "line") {
-    let lineNum = 1;
     for (const change of result.changes) {
       const prefix =
         change.type === "added" ? "+ " :
         change.type === "removed" ? "- " : "  ";
       lines.push(`${prefix}${change.value}`);
-      if (change.type !== "removed") lineNum++;
     }
   } else {
     // For word/character mode, show inline

@@ -6,8 +6,7 @@ import { useCallback } from "react";
 import { getToolByPath } from "@/lib/tools/registry";
 import { MenuIcon, GithubIcon, StarIcon, SearchIcon } from "@/components/ui/icons";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
-import { useFavoritesStore } from "@/stores/favorites";
-import { useToastStore } from "@/stores/toast";
+import { useFavoritesStore, toggleFavoriteWithToast } from "@/stores/favorites";
 
 interface HeaderProps {
   onMenuClick?: () => void;
@@ -18,21 +17,14 @@ export function Header({ onMenuClick, onSearchClick }: HeaderProps) {
   const pathname = usePathname();
   const currentTool = getToolByPath(pathname);
   const isToolPage = !!currentTool;
-  const { favorites, toggleFavorite } = useFavoritesStore();
-  const { addToast } = useToastStore();
+  const { favorites } = useFavoritesStore();
 
   const isFavorite = currentTool ? favorites.includes(currentTool.id) : false;
 
   const handleToggleFavorite = useCallback(() => {
     if (!currentTool) return;
-    toggleFavorite(currentTool.id);
-    addToast(
-      isFavorite
-        ? `Removed ${currentTool.name} from favorites`
-        : `Added ${currentTool.name} to favorites`,
-      "warning"
-    );
-  }, [currentTool, isFavorite, toggleFavorite, addToast]);
+    toggleFavoriteWithToast(currentTool.id, currentTool.name);
+  }, [currentTool]);
 
   return (
     <header className="flex items-center h-10 px-3 bg-bg-panel border-b border-border shrink-0">

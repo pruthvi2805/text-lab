@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useCallback, useMemo } from "react";
-import { Shell } from "@/components/layout";
+import { ToolLayout } from "@/components/tools";
 import { CodeEditor } from "@/components/editor";
 import { Button } from "@/components/ui/Button";
+import { useCopy } from "@/components/ui/useCopy";
 import { CopyIcon, CheckIcon, TrashIcon } from "@/components/ui/icons";
 import {
   computeDiff,
@@ -16,7 +17,7 @@ export default function DiffPage() {
   const [original, setOriginal] = useState("");
   const [modified, setModified] = useState("");
   const [mode, setMode] = useState<DiffMode>("line");
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopy();
 
   const result = useMemo(() => {
     if (!original && !modified) return null;
@@ -28,16 +29,9 @@ export default function DiffPage() {
     return formatDiffResult(result, mode);
   }, [result, mode]);
 
-  const handleCopy = useCallback(async () => {
-    if (!output) return;
-    try {
-      await navigator.clipboard.writeText(output);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error("Failed to copy:", err);
-    }
-  }, [output]);
+  const handleCopy = useCallback(() => {
+    copy(output);
+  }, [copy, output]);
 
   const handleClear = useCallback(() => {
     setOriginal("");
@@ -50,10 +44,11 @@ export default function DiffPage() {
   }, [original, modified]);
 
   return (
-    <Shell inputLength={original.length + modified.length} outputLength={output.length}>
-      <div className="flex flex-col h-full">
-        {/* Options bar */}
-        <div className="flex items-center gap-2 px-3 py-2 bg-bg-panel border-b border-border overflow-x-auto">
+    <ToolLayout
+      inputLength={original.length + modified.length}
+      outputLength={output.length}
+      options={
+        <>
           <div className="flex items-center gap-1 bg-bg-surface rounded p-0.5">
             {diffModes.map((m) => (
               <Button
@@ -76,14 +71,15 @@ export default function DiffPage() {
             <TrashIcon size={14} />
             <span className="ml-1">Clear All</span>
           </Button>
-        </div>
-
-        {/* Main content area - 3 columns on desktop */}
-        <div className="flex-1 flex flex-col lg:flex-row overflow-hidden">
+        </>
+      }
+    >
+      {/* Main content area - 3 columns on desktop */}
+      <div className="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden">
           {/* Original text panel */}
           <div className="flex-1 flex flex-col min-h-0 lg:border-r border-border">
             <div className="flex items-center justify-between px-3 py-1.5 bg-bg-surface border-b border-border">
-              <span className="text-xs text-text-muted uppercase tracking-wide">Original</span>
+              <span className="text-xs font-medium text-text-muted">Original</span>
             </div>
             <div className="flex-1 min-h-0">
               <CodeEditor
@@ -97,7 +93,7 @@ export default function DiffPage() {
           {/* Modified text panel */}
           <div className="flex-1 flex flex-col min-h-0 border-t lg:border-t-0 lg:border-r border-border">
             <div className="flex items-center justify-between px-3 py-1.5 bg-bg-surface border-b border-border">
-              <span className="text-xs text-text-muted uppercase tracking-wide">Modified</span>
+              <span className="text-xs font-medium text-text-muted">Modified</span>
             </div>
             <div className="flex-1 min-h-0">
               <CodeEditor
@@ -112,7 +108,7 @@ export default function DiffPage() {
           <div className="flex-1 flex flex-col min-h-0 border-t lg:border-t-0 border-border">
             <div className="flex items-center justify-between px-3 py-1.5 bg-bg-surface border-b border-border">
               <div className="flex items-center gap-2">
-                <span className="text-xs text-text-muted uppercase tracking-wide">Diff</span>
+                <span className="text-xs font-medium text-text-muted">Diff</span>
                 {result && (
                   <span className="text-xs text-text-muted">
                     <span className="text-success">+{result.stats.additions}</span>
@@ -139,8 +135,7 @@ export default function DiffPage() {
               />
             </div>
           </div>
-        </div>
       </div>
-    </Shell>
+    </ToolLayout>
   );
 }

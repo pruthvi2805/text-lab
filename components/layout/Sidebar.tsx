@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { tools, categories, ToolCategory } from "@/lib/tools/registry";
+import { tools, categories, groupToolsByCategory } from "@/lib/tools/registry";
 import { HomeIcon, StarIcon, ChevronLeftIcon, ChevronRightIcon } from "@/components/ui/icons";
 import { useFavoritesStore } from "@/stores/favorites";
 import { useSidebarStore } from "@/stores/sidebar";
@@ -15,22 +15,10 @@ export function Sidebar() {
   const navRef = useRef<HTMLElement>(null);
 
   const { favoriteTools, toolsByCategory } = useMemo(() => {
-    const favs = tools.filter((tool) => favorites.includes(tool.id));
-
-    const byCategory: Record<ToolCategory, typeof tools> = {
-      formatting: [],
-      encoding: [],
-      generators: [],
-      text: [],
+    return {
+      favoriteTools: tools.filter((tool) => favorites.includes(tool.id)),
+      toolsByCategory: groupToolsByCategory(favorites),
     };
-
-    tools.forEach((tool) => {
-      if (!favorites.includes(tool.id)) {
-        byCategory[tool.category].push(tool);
-      }
-    });
-
-    return { favoriteTools: favs, toolsByCategory: byCategory };
   }, [favorites]);
 
   // Auto-scroll to active tool when pathname changes
@@ -81,7 +69,7 @@ export function Sidebar() {
             {/* Expanded: show header and tools */}
             {isExpanded && (
               <div className="px-4 py-1.5">
-                <span className="text-xs text-text-muted uppercase tracking-wide">Favorites</span>
+                <span className="text-xs font-medium text-text-muted">Favorites</span>
               </div>
             )}
             {favoriteTools.map((tool) => {
@@ -125,7 +113,7 @@ export function Sidebar() {
           return (
             <div key={category.id}>
               {isExpanded && (
-                <div className="px-4 py-1.5 text-xs text-text-muted uppercase tracking-wide">
+                <div className="px-4 py-1.5 text-xs font-medium text-text-muted">
                   {category.name}
                 </div>
               )}

@@ -81,7 +81,9 @@ function jsonToCSV(data: unknown[], delimiter: string = ","): string {
     headerArray.map(escapeField).join(delimiter),
     ...data.map((row) =>
       headerArray
-        .map((header) => escapeField((row as Record<string, unknown>)[header]))
+        .map((header) =>
+          escapeField(row && typeof row === "object" ? (row as Record<string, unknown>)[header] : "")
+        )
         .join(delimiter)
     ),
   ];

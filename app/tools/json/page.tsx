@@ -3,7 +3,7 @@
 import { useState, useCallback, useMemo } from "react";
 import { ToolLayout } from "@/components/tools";
 import { Button } from "@/components/ui/Button";
-import { formatJson, minifyJson, validateJson } from "@/lib/tools/json";
+import { formatJson, minifyJson } from "@/lib/tools/json";
 
 type JsonMode = "format" | "minify";
 
@@ -16,11 +16,6 @@ export default function JsonPage() {
   const { output, error } = useMemo(() => {
     if (!input.trim()) return { output: "", error: null };
 
-    const validation = validateJson(input);
-    if (!validation.valid) {
-      return { output: "", error: validation.error || "Invalid JSON" };
-    }
-
     try {
       if (mode === "minify") {
         return { output: minifyJson(input), error: null };
@@ -29,7 +24,7 @@ export default function JsonPage() {
     } catch (err) {
       return {
         output: "",
-        error: err instanceof Error ? err.message : "Error processing JSON",
+        error: err instanceof Error ? err.message : "Invalid JSON",
       };
     }
   }, [input, mode, indent, sortKeys]);
@@ -37,10 +32,6 @@ export default function JsonPage() {
   const handleInputChange = useCallback((value: string) => {
     setInput(value);
   }, []);
-
-  const outputPlaceholder = mode === "format"
-    ? "Formatted JSON will appear here..."
-    : "Minified JSON will appear here...";
 
   return (
     <ToolLayout

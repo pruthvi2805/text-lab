@@ -2,7 +2,6 @@
 
 import { useState, useCallback, useMemo } from "react";
 import { ToolLayout } from "@/components/tools";
-import { Button } from "@/components/ui/Button";
 import {
   processLines,
   listOperations,
@@ -34,9 +33,6 @@ export default function ListPage() {
   }, [input]);
 
   const selectedOp = listOperations.find((o) => o.value === operation);
-  const outputPlaceholder = selectedOp
-    ? `${selectedOp.description}...`
-    : "Processed list will appear here...";
 
   return (
     <ToolLayout

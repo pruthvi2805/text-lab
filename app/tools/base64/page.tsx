@@ -15,7 +15,7 @@ export default function Base64Page() {
 
     try {
       return { output: processBase64(input, mode, variant), error: null };
-    } catch (err) {
+    } catch {
       const message =
         mode === "decode"
           ? "Invalid Base64 string"
@@ -27,10 +27,6 @@ export default function Base64Page() {
   const handleInputChange = useCallback((value: string) => {
     setInput(value);
   }, []);
-
-  const outputPlaceholder = mode === "encode"
-    ? "Base64 encoded string will appear here..."
-    : "Decoded text will appear here...";
 
   return (
     <ToolLayout

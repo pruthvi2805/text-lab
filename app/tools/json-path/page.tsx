@@ -77,8 +77,8 @@ function evaluateJSONPath(data: unknown, path: string): { result: unknown; error
         propName = remaining.slice(1, endQuote);
         remaining = remaining.slice(endQuote + 1);
       } else {
-        // Find end of property name
-        const match = remaining.match(/^([a-zA-Z_$][a-zA-Z0-9_$]*)/);
+        // Find end of property name or wildcard
+        const match = remaining.match(/^(\*|[a-zA-Z_$][a-zA-Z0-9_$]*)/);
         if (!match) {
           return { result: null, error: `Invalid property name at: ${remaining.slice(0, 10)}...` };
         }
