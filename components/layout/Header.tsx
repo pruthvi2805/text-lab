@@ -46,12 +46,35 @@ export function Header({ onMenuClick, onSearchClick }: HeaderProps) {
       </button>
 
       {/* Branding - hidden on mobile when viewing a tool */}
-      <Link
-        href="/"
-        className={`flex items-center gap-2 hover:opacity-80 transition-opacity ${isToolPage ? "hidden md:flex" : ""}`}
-      >
-        <span className="text-sm font-semibold text-text-primary">Textsy</span>
-      </Link>
+      <div className={`flex items-center gap-2 ${isToolPage ? "hidden md:flex" : ""}`}>
+        <Link
+          href="/"
+          className="flex items-center gap-2 hover:opacity-85 transition-opacity"
+        >
+          <span
+            className="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-semibold tracking-tight shrink-0"
+            style={{
+              backgroundColor: "var(--accent)",
+              color: "var(--bg-darkest)",
+              fontFamily: "var(--font-display)",
+            }}
+          >
+            PK
+          </span>
+          <span
+            className="text-sm font-semibold text-text-primary"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            Textsy
+          </span>
+        </Link>
+        <a
+          href="https://www.kpruthvi.com"
+          className="hidden sm:inline text-xs text-text-muted hover:text-text-secondary transition-colors"
+        >
+          · by kpruthvi.com
+        </a>
+      </div>
 
       {/* Current tool name - prominent display */}
       {currentTool && (() => {
@@ -84,6 +107,19 @@ export function Header({ onMenuClick, onSearchClick }: HeaderProps) {
       {/* Spacer */}
       <div className="flex-1" />
 
+      {/* Cross-site links */}
+      <nav className="hidden lg:flex items-center gap-4 mr-3 text-xs font-medium text-text-secondary">
+        <a href="https://www.kpruthvi.com" className="hover:text-text-primary transition-colors">
+          Hub
+        </a>
+        <a href="https://portfolio.kpruthvi.com" className="hover:text-text-primary transition-colors">
+          Portfolio
+        </a>
+        <a href="https://convert.kpruthvi.com" className="hover:text-text-primary transition-colors">
+          Convert
+        </a>
+      </nav>
+
       {/* Search button */}
       <button
         onClick={onSearchClick}
@@ -97,12 +133,6 @@ export function Header({ onMenuClick, onSearchClick }: HeaderProps) {
           <span>K</span>
         </kbd>
       </button>
-
-      {/* Privacy badge */}
-      <span className="hidden lg:flex items-center gap-1.5 ml-2 px-2 py-0.5 text-xs text-success bg-success/10 rounded">
-        <span className="w-1.5 h-1.5 bg-success rounded-full" />
-        100% Private
-      </span>
 
       {/* Theme toggle */}
       <div className="ml-2">

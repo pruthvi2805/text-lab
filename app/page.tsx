@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Shell } from "@/components/layout";
 import { tools, categories, ToolCategory } from "@/lib/tools/registry";
-import { ShieldIcon, StarIcon, SearchIcon } from "@/components/ui/icons";
+import { StarIcon, SearchIcon } from "@/components/ui/icons";
 import { useFavoritesStore } from "@/stores/favorites";
 import { useRecentStore } from "@/stores/recent";
 import { useToastStore } from "@/stores/toast";
@@ -65,11 +65,11 @@ export default function HomePage() {
         <div className="max-w-4xl mx-auto px-4 py-4 md:py-10">
           {/* Hero with Search */}
           <div className="text-center mb-4 md:mb-6">
-            <h1 className="text-2xl md:text-3xl font-bold text-text-primary mb-2">
-              Textsy – Private, Browser-Only Developer Tools
+            <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-text-primary mb-2">
+              Textsy — Browser Text &amp; Data Tools
             </h1>
             <p className="text-text-secondary max-w-md mx-auto mb-5">
-              Format, encode, generate, and analyze data instantly. All tools run locally in your browser—no uploads, no tracking.
+              Format, encode, generate, and inspect text locally in your browser. No uploads, no tracking.
             </p>
 
             {/* Search bar - opens command palette */}
@@ -84,12 +84,6 @@ export default function HomePage() {
                 <span>K</span>
               </kbd>
             </button>
-
-            {/* Privacy badge - compact */}
-            <div className="flex items-center justify-center gap-2 mt-4 text-xs text-success">
-              <ShieldIcon size={14} />
-              <span>Your data never leaves your browser</span>
-            </div>
           </div>
 
           {/* Quick Access - Compact horizontal row */}
@@ -160,21 +154,27 @@ export default function HomePage() {
           </div>
 
           {/* Footer */}
-          <div className="mt-10 pt-6 border-t border-border text-center text-xs text-text-muted">
+          <div className="mt-10 pt-6 border-t border-border flex flex-wrap items-center justify-between gap-3 text-xs text-text-muted">
             <p>
               &copy; 2026 Pruthvi Kauticwar &middot;{" "}
-              <a href="https://kpruthvi.com" target="_blank" rel="noopener noreferrer" className="hover:text-text-secondary transition-colors">
+              <a href="https://www.kpruthvi.com" className="hover:text-text-secondary transition-colors">
                 kpruthvi.com
               </a>
-              {" "}&middot;{" "}
+            </p>
+            <div className="flex items-center gap-4">
+              <a href="https://portfolio.kpruthvi.com" className="hover:text-text-secondary transition-colors">
+                Portfolio
+              </a>
+              <a href="https://convert.kpruthvi.com" className="hover:text-text-secondary transition-colors">
+                Convert
+              </a>
               <Link href="/privacy" className="hover:text-text-secondary transition-colors">
                 Privacy
               </Link>
-              {" "}&middot;{" "}
               <a href="https://github.com/pruthvi2805/text-lab" target="_blank" rel="noopener noreferrer" className="hover:text-text-secondary transition-colors">
                 GitHub
               </a>
-            </p>
+            </div>
           </div>
         </div>
       </div>
