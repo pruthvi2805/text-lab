@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback } from "react";
 import { getToolByPath } from "@/lib/tools/registry";
-import { MenuIcon, GithubIcon, StarIcon, SearchIcon } from "@/components/ui/icons";
+import { MenuIcon, StarIcon, SearchIcon } from "@/components/ui/icons";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { useFavoritesStore, toggleFavoriteWithToast } from "@/stores/favorites";
 
@@ -133,17 +133,6 @@ export function Header({ onMenuClick, onSearchClick }: HeaderProps) {
       <div className="ml-2">
         <ThemeToggle />
       </div>
-
-      {/* GitHub link */}
-      <a
-        href="https://github.com/pruthvi2805/text-lab"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="ml-1 p-1.5 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-bg-hover rounded transition-colors"
-        aria-label="View on GitHub"
-      >
-        <GithubIcon size={16} />
-      </a>
     </header>
   );
 }
